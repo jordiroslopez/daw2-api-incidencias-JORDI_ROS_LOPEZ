@@ -1,6 +1,10 @@
+export type Priority = 'low' | 'high';
+
 export interface IIncident {
   id: number;
   title: string;
-  priority: 'low' | 'high';
+  priority: Priority;
   resolved: boolean;
 }
+
+export type CreateIncidentDTO = Pick<IIncident, 'title' | 'priority'>;
