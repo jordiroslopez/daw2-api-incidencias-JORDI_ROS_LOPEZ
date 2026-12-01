@@ -1,10 +1,13 @@
 import type { NextFunction, Request, Response } from 'express';
 import type {
   CreateIncidentDTO,
+  UpdateIncidentDTO,
   Priority,
 } from '../interfaces/incident.interface.js';
 import { HttpError } from '../errors/http-error.js';
 import { incidentService } from '../services/incident.service.js';
+import { isBooleanObject } from 'util/types';
+import { bool, boolean, string } from 'joi';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -71,6 +74,42 @@ export class IncidentController {
 
       const incident = incidentService.create(input);
       res.status(201).json({ data: incident });
+    } catch (error: unknown) {
+      next(error);
+    }
+  }
+
+  update(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const body: unknown = req.body;
+      const id = Number(req.params.id);
+
+      if (!Number.isInteger(id) || id <= 0) {
+        throw new HttpError(400, 'El ID debe ser un entero positivo');
+      }
+
+      if (!isRecord(body)) {
+        throw new HttpError(400, 'El body debe ser un objeto JSON');
+      }
+
+      const resolved = body.resolved;
+
+      if (typeof resolved !== 'boolean') {
+        throw new HttpError(
+          400,
+          'El campo resolved debe ser un booleano (true o false)'
+        );
+      }
+
+      const boolResolved = resolved.valueOf();
+
+      const input: UpdateIncidentDTO = {
+        id,
+        resolved: boolResolved,
+      };
+
+      const incident = incidentService.update(input);
+      res.status(200).json({ data: incident });
     } catch (error: unknown) {
       next(error);
     }

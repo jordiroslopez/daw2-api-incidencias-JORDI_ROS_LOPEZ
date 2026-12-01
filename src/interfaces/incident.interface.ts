@@ -8,3 +8,4 @@ export interface IIncident {
 }
 
 export type CreateIncidentDTO = Pick<IIncident, 'title' | 'priority'>;
+export type UpdateIncidentDTO = Pick<IIncident, 'id' | 'resolved'>;

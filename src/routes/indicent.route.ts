@@ -16,4 +16,8 @@ incidentRouter.post('/', (req, res, next) => {
   incidentController.create(req, res, next);
 });
 
+incidentRouter.patch('/:id', (req, res, next) => {
+  incidentController.update(req, res, next);
+});
+
 export default incidentRouter;

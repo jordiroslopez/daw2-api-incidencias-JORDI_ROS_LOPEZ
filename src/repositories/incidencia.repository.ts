@@ -1,18 +1,36 @@
 import type {
   CreateIncidentDTO,
+  UpdateIncidentDTO,
   IIncident,
 } from '../interfaces/incident.interface.js';
 import incidents from '../incidentes.js';
+import logger from '../config/logger.js';
 
 let nextId = 3;
 
 export class IncidentRepository {
   findAll(): IIncident[] {
+    logger.debug(
+      {
+        incidents: incidents,
+      },
+      'Repository: Get incidents'
+    );
+
     return [...incidents];
   }
 
   findById(id: number): IIncident | null {
-    return incidents.find((incident) => incident.id === id) ?? null;
+    const incident = incidents.find((incident) => incident.id === id) ?? null;
+
+    logger.debug(
+      {
+        incident: incident,
+      },
+      'Repository: Get incident'
+    );
+
+    return incident;
   }
 
   findByTitle(title: string): IIncident | null {
@@ -36,7 +54,32 @@ export class IncidentRepository {
     nextId += 1;
     incidents.push(incident);
 
+    logger.debug(
+      {
+        incident: incident,
+      },
+      'Repository: Incident created'
+    );
+
     return incident;
+  }
+
+  update(data: UpdateIncidentDTO): IIncident {
+    const index = incidents.findIndex((inci) => inci.id === data.id);
+    const incident = incidents[index];
+
+    if (incident.resolved !== undefined) {
+      incident.resolved = data.resolved;
+    }
+
+    logger.debug(
+      {
+        incident: incidents[index],
+      },
+      'Repository: Incident updated'
+    );
+
+    return incidents[index];
   }
 }
 

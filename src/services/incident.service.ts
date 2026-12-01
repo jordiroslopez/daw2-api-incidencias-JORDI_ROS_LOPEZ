@@ -1,5 +1,6 @@
 import type {
   CreateIncidentDTO,
+  UpdateIncidentDTO,
   IIncident,
 } from '../interfaces/incident.interface.js';
 import { HttpError } from '../errors/http-error.js';
@@ -28,6 +29,16 @@ export class IncidentService {
     }
 
     return incidentRepository.create(data);
+  }
+
+  update(data: UpdateIncidentDTO): IIncident {
+    const incident = incidentRepository.findById(data.id);
+
+    if (incident === null) {
+      throw new HttpError(404, 'Incidencia no encontrada');
+    }
+
+    return incidentRepository.update(data);
   }
 }
 
