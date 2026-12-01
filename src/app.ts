@@ -1,14 +1,13 @@
 import express from 'express';
-import cors from 'cors';
+import incidentRouter from './routes/indicent.route.js';
 
 export const app = express();
 app.disable('x-powered-by');
 
-app.use(cors());
 app.use(express.json()); // BODY ==> JSON
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.status(200).json({ status: 'ok' });
 });
 
-app.get('/api/v1'); // RUTA BASE
+app.use('/api/v1/incidents', incidentRouter);
