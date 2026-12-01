@@ -81,6 +81,21 @@ export class IncidentRepository {
 
     return incidents[index];
   }
+
+  delete(id: number): null {
+    const index = incidents.findIndex((inci) => inci.id === id);
+
+    incidents.splice(index, 1);
+
+    logger.debug(
+      {
+        incident: null,
+      },
+      'Repository: Incident deleted'
+    );
+
+    return null;
+  }
 }
 
 export const incidentRepository = new IncidentRepository();

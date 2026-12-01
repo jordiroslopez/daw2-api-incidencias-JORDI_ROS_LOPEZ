@@ -40,6 +40,20 @@ export class IncidentService {
 
     return incidentRepository.update(data);
   }
+
+  delete(id: number): null {
+    const incident = incidentRepository.findById(id);
+
+    if (incident === null) {
+      throw new HttpError(404, 'Incidencia no encontrada');
+    }
+
+    if (incident.resolved === false) {
+      throw new HttpError(409, 'Esta incidencia no esta resuelta aún.');
+    }
+
+    return incidentRepository.delete(id);
+  }
 }
 
 export const incidentService = new IncidentService();

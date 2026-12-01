@@ -20,4 +20,8 @@ incidentRouter.patch('/:id', (req, res, next) => {
   incidentController.update(req, res, next);
 });
 
+incidentRouter.delete('/:id', (req, res, next) => {
+  incidentController.delete(req, res, next);
+});
+
 export default incidentRouter;

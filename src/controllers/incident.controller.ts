@@ -114,6 +114,21 @@ export class IncidentController {
       next(error);
     }
   }
+
+  delete(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const id = Number(req.params.id);
+
+      if (!Number.isInteger(id) || id <= 0) {
+        throw new HttpError(400, 'El ID debe ser un entero positivo');
+      }
+
+      const incident = incidentService.delete(id);
+      res.status(200).json({ data: incident });
+    } catch (error: unknown) {
+      next(error);
+    }
+  }
 }
 
 export const incidentController = new IncidentController();
