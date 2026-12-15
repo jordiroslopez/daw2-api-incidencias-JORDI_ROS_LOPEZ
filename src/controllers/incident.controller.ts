@@ -6,18 +6,19 @@ import type {
 } from '../interfaces/incident.interface.js';
 import { HttpError } from '../errors/http-error.js';
 import { incidentService } from '../services/incident.service.js';
-import { isBooleanObject } from 'util/types';
-import { bool, boolean, string } from 'joi';
 
+// DETERMINAR QUE EL CUERPO DE LA PETICION ES UN JSON
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+// DETERMINAR QUE EL VALOR DE PRIORIDAD EN LA PETICIÓN ES VÁLIDO
 function isPriority(value: unknown): value is Priority {
   return value === 'low' || value === 'high';
 }
 
 export class IncidentController {
+  // VERIFICAR DATOS PETICION LISTA INCIDENCIA
   getAll(_req: Request, res: Response, next: NextFunction): void {
     try {
       const incidents = incidentService.getAll();
@@ -27,6 +28,7 @@ export class IncidentController {
     }
   }
 
+  // VERIFICAR DATOS PETICION INCIDENCIA POR ID
   getById(req: Request, res: Response, next: NextFunction): void {
     try {
       const id = Number(req.params.id);
@@ -42,6 +44,7 @@ export class IncidentController {
     }
   }
 
+  // VERIFICAR DATOS PETICION INCCIDENCIA CREADA
   create(req: Request, res: Response, next: NextFunction): void {
     try {
       const body: unknown = req.body;
@@ -79,6 +82,7 @@ export class IncidentController {
     }
   }
 
+  // VERIFICAR DATOS PETICION INCIDENCIA ACTUALIZADA
   update(req: Request, res: Response, next: NextFunction): void {
     try {
       const body: unknown = req.body;
@@ -115,6 +119,7 @@ export class IncidentController {
     }
   }
 
+  // VERIFICAR DATOS PETICION INCIDENCIA ELIMINADA
   delete(req: Request, res: Response, next: NextFunction): void {
     try {
       const id = Number(req.params.id);

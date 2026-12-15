@@ -9,6 +9,7 @@ import logger from '../config/logger.js';
 let nextId = 3;
 
 export class IncidentRepository {
+  // ENCONTRAR TODAS LAS INCIDENCIAS
   findAll(): IIncident[] {
     logger.debug(
       {
@@ -20,6 +21,7 @@ export class IncidentRepository {
     return [...incidents];
   }
 
+  // ENCONTRAR INCIDENCIA POR ID
   findById(id: number): IIncident | null {
     const incident = incidents.find((incident) => incident.id === id) ?? null;
 
@@ -33,6 +35,7 @@ export class IncidentRepository {
     return incident;
   }
 
+  // ENCONTRAR INCIDENCIA POR TITULO
   findByTitle(title: string): IIncident | null {
     const normalizedTitle = title.trim().toLocaleLowerCase();
     return (
@@ -43,6 +46,7 @@ export class IncidentRepository {
     );
   }
 
+  // CREAR INCIDENCIA
   create(data: CreateIncidentDTO): IIncident {
     const incident: IIncident = {
       id: nextId,
@@ -64,6 +68,7 @@ export class IncidentRepository {
     return incident;
   }
 
+  // ACTUALIZAR INCIDENCIA
   update(data: UpdateIncidentDTO): IIncident {
     const index = incidents.findIndex((inci) => inci.id === data.id);
     const incident = incidents[index];
@@ -82,6 +87,7 @@ export class IncidentRepository {
     return incidents[index];
   }
 
+  // ELIMINAR INCIDENCIA
   delete(id: number): null {
     const index = incidents.findIndex((inci) => inci.id === id);
 

@@ -7,10 +7,12 @@ import { HttpError } from '../errors/http-error.js';
 import { incidentRepository } from '../repositories/incidencia.repository.js';
 
 export class IncidentService {
+  // OBTENER LISTA DE INCIDENCIAS
   getAll(): IIncident[] {
     return incidentRepository.findAll();
   }
 
+  // OBTENER INCIDENCIA POR ID
   getById(id: number): IIncident {
     const incident = incidentRepository.findById(id);
 
@@ -21,6 +23,7 @@ export class IncidentService {
     return incident;
   }
 
+  // OBTENER INCIDENCIA CREATE
   create(data: CreateIncidentDTO): IIncident {
     const existingIncident = incidentRepository.findByTitle(data.title);
 
@@ -31,6 +34,7 @@ export class IncidentService {
     return incidentRepository.create(data);
   }
 
+  // OBTENER INCIDENCIA ACTUALIZADA
   update(data: UpdateIncidentDTO): IIncident {
     const incident = incidentRepository.findById(data.id);
 
@@ -41,6 +45,7 @@ export class IncidentService {
     return incidentRepository.update(data);
   }
 
+  // OBTENER MENSAJE INCIDENCIA ELIMINADA
   delete(id: number): null {
     const incident = incidentRepository.findById(id);
 
